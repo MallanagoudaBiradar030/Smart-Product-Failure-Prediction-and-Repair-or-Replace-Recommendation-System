@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartRepair | Predictive Maintenance</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="logo">SR</span><div><b>SmartRepair</b><small>Predictive maintenance intelligence</small></div></div><span id="backendStatus" class="status">Checking backend…</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">MACHINE LEARNING · DECISION SUPPORT</p><h1>Prevent failures.<br><em>Make smarter decisions.</em></h1><p>Estimate seven-day machine failure risk and compare repair versus replacement economics.</p><div class="actions"><button id="trainBtn" class="primary">Train ML models</button><a class="secondary" href="#predict">Run prediction ↓</a></div></div><div class="hero-card"><span class="pulse"></span><small>SMARTREPAIR ENGINE</small><strong>3 ML algorithms</strong><p>Logistic Regression · Decision Tree · Random Forest</p><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<section class="stats"><article><small>Prediction horizon</small><b>7 days</b><span>Failure forecasting</span></article><article><small>Algorithms</small><b>03</b><span>Compared during training</span></article><article><small>Decision outputs</small><b>03</b><span>Continue · Repair · Replace</span></article></section>
+<section id="predict" class="workspace"><div class="section-heading"><div><p class="eyebrow">PREDICTION WORKSPACE</p><h2>Assess a machine</h2><p>Enter current sensor readings and maintenance details.</p></div><span class="tag">LIVE MODEL INFERENCE</span></div>
+<form id="predictionForm"><div class="form-grid">
+<label>Machine model<select name="model"><option>model1</option><option>model2</option><option selected>model3</option><option>model4</option></select></label>
+<label>Machine age (years)<input name="age" type="number" min="0" value="5" step="0.1"></label>
+<label>Voltage mean<input name="volt_mean" type="number" value="170" step="0.1"></label>
+<label>Voltage standard deviation<input name="volt_std" type="number" value="8" step="0.1"></label>
+<label>Voltage 7-day average<input name="volt_7d" type="number" value="170" step="0.1"></label>
+<label>Rotation mean<input name="rotate_mean" type="number" value="450" step="0.1"></label>
+<label>Rotation standard deviation<input name="rotate_std" type="number" value="20" step="0.1"></label>
+<label>Rotation 7-day average<input name="rotate_7d" type="number" value="450" step="0.1"></label>
+<label>Pressure mean<input name="pressure_mean" type="number" value="100" step="0.1"></label>
+<label>Pressure standard deviation<input name="pressure_std" type="number" value="4" step="0.1"></label>
+<label>Pressure 7-day average<input name="pressure_7d" type="number" value="100" step="0.1"></label>
+<label>Vibration mean<input name="vibration_mean" type="number" value="40" step="0.1"></label>
+<label>Vibration standard deviation<input name="vibration_std" type="number" value="3" step="0.1"></label>
+<label>Vibration 7-day average<input name="vibration_7d" type="number" value="40" step="0.1"></label>
+<label>Errors in last day<input name="errors_1d" type="number" min="0" value="0"></label>
+<label>Errors in last 7 days<input name="errors_7d" type="number" min="0" value="0"></label>
+<label>Days since component 1 maintenance<input name="days_since_comp1" type="number" min="0" value="90"></label>
+<label>Days since component 2 maintenance<input name="days_since_comp2" type="number" min="0" value="90"></label>
+<label>Days since component 3 maintenance<input name="days_since_comp3" type="number" min="0" value="90"></label>
+<label>Days since component 4 maintenance<input name="days_since_comp4" type="number" min="0" value="90"></label>
+</div><button class="primary submit" type="submit">Predict failure risk <span>→</span></button></form>
+<div id="result" class="result hidden" aria-live="polite"></div>
+</section>
+<section class="bottom-grid"><article class="info-card"><p class="eyebrow">MODEL COMPARISON</p><h2>Evaluation results</h2><p>Train the models to populate accuracy, precision, recall, F1 and ROC-AUC.</p><div id="metrics" class="metrics">No evaluation results yet. Select “Train ML models”.</div></article><article class="info-card"><p class="eyebrow">HOW IT WORKS</p><h2>From signals to action</h2><ol><li>Sensor and maintenance information</li><li>Machine-learning failure probability</li><li>Cost-based repair or replacement advice</li></ol></article></section>
+<p class="disclaimer">Academic prototype. Predictions and cost assumptions are illustrative decision support, not a substitute for inspection by a qualified technician.</p>
+</main><footer>SmartRepair · Machine Learning Project</footer><script src="/static/app.js"></script>
+</body></html>
