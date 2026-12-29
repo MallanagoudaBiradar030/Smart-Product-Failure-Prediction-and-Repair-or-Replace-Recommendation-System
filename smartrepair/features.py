@@ -12,7 +12,6 @@ def build_daily_table(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:
     daily = telemetry.groupby(["machineID", "date"]).agg(agg)
     daily.columns = [f"{sensor}_{stat}" for sensor, stat in daily.columns]
     daily = daily.reset_index().sort_values(["machineID", "date"])
-    daily[SENSORS] = daily[SENSORS] if all(s in daily for s in SENSORS) else daily[[f"{s}_mean" for s in SENSORS]].to_numpy()
     for sensor in SENSORS:
         daily[f"{sensor}_7d"] = daily.groupby("machineID")[f"{sensor}_mean"].transform(
             lambda x: x.rolling(7, min_periods=1).mean())
