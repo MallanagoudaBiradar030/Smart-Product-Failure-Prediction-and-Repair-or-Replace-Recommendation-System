@@ -1,0 +1,2 @@
+# Smart-Product-Failure-Prediction-and-Repair-or-Replace-Recommendation-System
+An ML-based system that predicts potential product failures using factors such as product age, usage, maintenance history and operating conditions. It recommends whether a product should be repaired or replaced based on predicted failure risk and estimated costs.ML Algorithms: Random Forest, Decision Tree, Logistic Regression
