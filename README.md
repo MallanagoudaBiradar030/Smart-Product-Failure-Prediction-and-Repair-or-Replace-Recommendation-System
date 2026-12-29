@@ -117,3 +117,24 @@ It returns **REPAIR** when estimated annualised repair cost is no greater than a
 1. Microsoft, [SQL Workshops repository](https://github.com/microsoft/sqlworkshops) – Predictive Maintenance sample data.
 2. “A Survey of Predictive Maintenance Methods: An Analysis of Prognostics via Classification and Regression,” [arXiv:2506.20090](https://arxiv.org/abs/2506.20090).
 3. SmartRepair ML course project report, Machine Learning (BAI503), Department of AI & ML, Bangalore Institute of Technology, 2026–2027.
+
+
+## Web application (frontend + backend)
+
+A browser-based interface is included:
+- Frontend: responsive HTML, CSS and JavaScript dashboard in `static/`
+- Backend: FastAPI in `webapp.py`
+- API: `/api/health`, `/api/train`, `/api/predict`, and `/api/metrics`
+
+Install dependencies, download/train the model once, then start the web server:
+
+```bash
+pip install -r requirements.txt
+python main.py --download
+python main.py --train
+uvicorn webapp:app --reload
+```
+
+Open **http://127.0.0.1:8000** in your browser. The dashboard also has a **Train ML models** button; it downloads the dataset if necessary and retrains the models. Training may take several minutes. Keep the terminal window open while using the site. Use Ctrl+C in the terminal to stop the server.
+
+On Windows, you can alternatively double-click `run_windows.bat` after Python is installed. It creates a virtual environment, installs dependencies, downloads the data, trains the models and starts the web server.
